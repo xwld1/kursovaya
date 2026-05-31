@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/.env
+uploads
+*.md
+.cursor
+agent-transcripts
+terminals

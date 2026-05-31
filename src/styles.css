@@ -1,0 +1,1335 @@
+﻿@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen min-w-80 bg-slate-100 text-slate-950 antialiased;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  button {
+    @apply cursor-pointer border-0;
+  }
+
+  button,
+  input,
+  textarea {
+    font: inherit;
+  }
+
+  input,
+  textarea {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-950 outline-none transition;
+  }
+
+  input:focus,
+  textarea:focus {
+    @apply border-blue-700 ring-2 ring-blue-100;
+  }
+
+  textarea {
+    @apply min-h-20 resize-y;
+  }
+}
+
+@layer components {
+  .auth-page {
+    @apply relative grid min-h-screen place-items-center bg-slate-100 p-6;
+  }
+
+  .auth-card {
+    @apply grid w-full max-w-sm gap-4 rounded-2xl border border-slate-200 bg-white p-7 shadow-sm;
+  }
+
+  .logo-mark {
+    @apply grid h-12 w-12 place-items-center rounded-xl bg-blue-700 text-lg font-black text-white;
+  }
+
+  .eyebrow {
+    @apply m-0 text-xs font-bold uppercase tracking-[0.18em] text-blue-700;
+  }
+
+  .auth-card h1,
+  .top-bar h2,
+  .profile-card h1,
+  .chat-header h2 {
+    @apply m-0 font-semibold tracking-tight text-slate-950;
+  }
+
+  .auth-card label,
+  .edit-card label {
+    @apply grid gap-2 text-sm font-medium text-slate-600;
+  }
+
+  .auth-method-switch {
+    @apply grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1;
+  }
+
+  .auth-method-switch button {
+    @apply rounded-lg border-0 bg-transparent px-3 py-2 text-sm font-semibold text-slate-600 transition hover:text-slate-900;
+  }
+
+  .auth-method-switch button.active {
+    @apply bg-white text-blue-700 shadow-sm;
+  }
+
+  .password-field-row {
+    @apply relative;
+  }
+
+  .password-field-row input {
+    @apply w-full pr-11;
+  }
+
+  .password-field-row input::-ms-reveal,
+  .password-field-row input::-ms-clear {
+    display: none;
+  }
+
+  .password-field-row input::-webkit-credentials-auto-fill-button,
+  .password-field-row input::-webkit-contacts-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    pointer-events: none;
+  }
+
+  .password-toggle {
+    @apply absolute right-2 top-1/2 flex -translate-y-1/2 items-center justify-center rounded-lg border-0 bg-transparent p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-700;
+  }
+
+  .password-toggle svg {
+    @apply block;
+  }
+
+  .primary-button {
+    @apply rounded-xl bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800;
+  }
+
+  .text-button {
+    @apply bg-transparent text-sm font-semibold text-blue-700 hover:text-blue-800;
+  }
+
+  .form-error {
+    @apply rounded-xl bg-red-50 px-3 py-2 text-sm font-medium text-red-700;
+  }
+
+  .empty-state {
+    @apply grid min-h-80 place-items-center p-6 text-sm font-medium text-slate-500;
+  }
+
+  .app-shell {
+    @apply grid min-h-screen grid-cols-[360px_minmax(0,1fr)] bg-slate-100;
+  }
+
+  .sidebar {
+    @apply flex min-h-screen flex-col border-r border-slate-200 bg-white;
+  }
+
+  .sidebar-header {
+    @apply relative flex gap-2 border-b border-slate-200 p-3;
+  }
+
+  .menu-wrap {
+    @apply relative;
+  }
+
+  .icon-button {
+    @apply h-10 rounded-xl bg-white px-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-100;
+  }
+
+  .main-menu {
+    @apply absolute left-0 top-12 z-20 grid min-w-48 gap-1 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-200;
+  }
+
+  .main-menu button {
+    @apply rounded-xl px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-100;
+  }
+
+  .main-menu button:last-child {
+    @apply text-red-600 hover:bg-red-50;
+  }
+
+  .search-input {
+    @apply bg-slate-100;
+  }
+
+  .section-tabs,
+  .folder-row,
+  .stories-row {
+    @apply flex gap-2 overflow-x-auto px-3 py-2;
+  }
+
+  .section-tabs button,
+  .folder-row button,
+  .details-panel button,
+  .chat-preview-actions button {
+    @apply rounded-xl bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100;
+  }
+
+  .section-tabs button.active,
+  .folder-row button.active {
+    @apply bg-blue-700 text-white hover:bg-blue-700;
+  }
+
+  .stories-row {
+    @apply border-y border-slate-100 py-3;
+  }
+
+  .story-item {
+    @apply grid min-w-16 justify-items-center gap-1 bg-transparent text-xs font-medium text-slate-500;
+  }
+
+  .story-item.active {
+    @apply text-blue-700;
+  }
+
+  .story-ring {
+    @apply grid h-14 w-14 place-items-center rounded-full p-0.5;
+  }
+
+  .story-ring .avatar {
+    @apply h-full w-full border-2 border-white text-sm;
+  }
+
+  .story-ring-add {
+    @apply grid h-14 w-14 place-items-center rounded-full border-2 border-dashed border-blue-400 bg-blue-50 text-2xl font-light text-blue-700;
+  }
+
+  .story-add span:last-child {
+    @apply text-blue-700;
+  }
+
+  .chat-list {
+    @apply grid gap-1 overflow-auto p-2;
+  }
+
+  .create-chat-footer {
+    @apply border-t border-slate-200 p-3;
+  }
+
+  .create-chat-footer .primary-button {
+    @apply w-full;
+  }
+
+  .chat-preview {
+    @apply grid cursor-pointer grid-cols-[46px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl p-2.5 transition hover:bg-slate-100;
+  }
+
+  .chat-preview.active {
+    @apply bg-blue-50;
+  }
+
+  .avatar {
+    @apply inline-grid h-11 w-11 shrink-0 place-items-center rounded-full text-sm font-semibold uppercase tracking-tight;
+  }
+
+  .avatar-photo {
+    @apply object-cover;
+  }
+
+  .avatar-blue {
+    @apply bg-blue-700 text-white;
+  }
+
+  .avatar-indigo {
+    @apply bg-indigo-700 text-white;
+  }
+
+  .avatar-slate {
+    @apply bg-slate-700 text-white;
+  }
+
+  .avatar-stone {
+    @apply bg-stone-700 text-white;
+  }
+
+  .chat-preview-title {
+    @apply flex justify-between gap-2 text-sm;
+  }
+
+  .chat-preview-title strong {
+    @apply font-semibold;
+  }
+
+  .pin-badge {
+    @apply rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700;
+  }
+
+  .chat-preview p,
+  .chat-header p,
+  .profile-card p,
+  .details-panel p {
+    @apply mt-1 mb-0 text-sm text-slate-500;
+  }
+
+  .chat-preview p {
+    @apply truncate;
+  }
+
+  .chat-preview-actions {
+    @apply relative grid justify-items-end gap-1;
+  }
+
+  .chat-preview-actions button {
+    @apply px-2 py-1 text-[11px];
+  }
+
+  .move-popover-wrap {
+    @apply relative;
+  }
+
+  .move-popover {
+    @apply absolute right-0 top-full z-20 grid min-w-[140px] gap-1 rounded-xl border border-slate-200 bg-white p-2 shadow-lg;
+  }
+
+  .move-popover button {
+    @apply w-full rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100;
+  }
+
+  .move-popover button.active {
+    @apply bg-blue-50 text-blue-700;
+  }
+
+  .folder-tag {
+    @apply block text-[11px] font-medium text-blue-700;
+  }
+
+  .search-users-block {
+    @apply border-b border-slate-100 pb-2 mb-1;
+  }
+
+  .search-section-label {
+    @apply px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-slate-400;
+  }
+
+  .user-search-hit {
+    @apply grid-cols-[46px_minmax(0,1fr)];
+  }
+
+  .badge {
+    @apply grid min-h-5 min-w-5 place-items-center rounded-full bg-blue-700 px-1.5 text-xs font-bold text-white;
+  }
+
+  .content {
+    @apply grid min-w-0 grid-rows-[auto_minmax(0,1fr)];
+  }
+
+  .top-bar {
+    @apply flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-5 py-3;
+  }
+
+  .top-bar h2 {
+    @apply text-xl;
+  }
+
+  .profile-chip {
+    @apply flex items-center gap-2 rounded-xl bg-white px-2 py-1.5 text-sm font-semibold text-slate-800 transition hover:bg-slate-100;
+  }
+
+  .online-dot {
+    @apply h-2.5 w-2.5 rounded-full bg-green-500;
+  }
+
+  .chat-layout {
+    @apply grid min-h-0 grid-cols-[minmax(0,1fr)_330px] gap-4 p-4;
+  }
+
+  .chat-panel {
+    @apply grid min-h-0 grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden rounded-2xl border border-slate-200 bg-white;
+  }
+
+  .chat-header {
+    @apply flex items-center gap-3 border-b border-slate-200 bg-white px-5 py-3;
+  }
+
+  .chat-header-actions {
+    @apply ml-auto flex flex-wrap justify-end gap-2;
+  }
+
+  .chat-header-actions button {
+    @apply rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100;
+  }
+
+  .chat-header-actions button:last-child {
+    @apply border-red-200 text-red-600 hover:bg-red-50;
+  }
+
+  .message-list {
+    @apply flex min-h-0 flex-col gap-2 overflow-auto bg-slate-50 p-5;
+  }
+
+  .message {
+    @apply w-fit max-w-[min(680px,78%)] rounded-2xl rounded-bl-md border border-slate-200 bg-white px-3.5 pt-3 pb-2;
+  }
+
+  .message.mine {
+    @apply self-end rounded-bl-2xl rounded-br-md border-blue-700 bg-blue-700 text-white;
+  }
+
+  .message.system {
+    @apply self-center rounded-full border-slate-200 bg-white px-3 py-1.5 text-slate-500;
+  }
+
+  .message strong {
+    @apply text-sm font-semibold text-blue-700;
+  }
+
+  .message.mine strong,
+  .message.mine footer {
+    @apply text-blue-100;
+  }
+
+  .message p {
+    @apply my-1.5 text-sm leading-relaxed;
+  }
+
+  .message-image {
+    @apply my-2 max-h-72 max-w-full rounded-xl border border-slate-200 object-cover;
+  }
+
+  .message.mine .message-image {
+    @apply border-white/30;
+  }
+
+  .composer {
+    @apply flex items-center gap-2;
+  }
+
+  .composer-photo-btn {
+    @apply shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100;
+  }
+
+  .message footer {
+    @apply flex flex-wrap items-center justify-end gap-2 text-xs text-slate-500;
+  }
+
+  .message footer button {
+    @apply bg-transparent text-xs font-semibold leading-none text-blue-700;
+  }
+
+  .message.mine footer button {
+    @apply text-white;
+  }
+
+  .read-status {
+    @apply rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600;
+  }
+
+  .message.mine .read-status {
+    @apply bg-white/15 text-blue-50;
+  }
+
+  .message-reactions {
+    @apply mt-1.5 flex flex-wrap gap-1.5;
+  }
+
+  .reaction-btn {
+    @apply inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-0.5 text-sm transition hover:bg-slate-100;
+  }
+
+  .reaction-btn.active {
+    @apply border-blue-600 bg-blue-50;
+  }
+
+  .message.mine .reaction-btn {
+    @apply border-white/30 bg-white/15 text-white hover:bg-white/25;
+  }
+
+  .message.mine .reaction-btn.active {
+    @apply border-white/60 bg-white/30;
+  }
+
+  .reaction-count {
+    @apply text-xs font-semibold text-slate-600;
+  }
+
+  .message.mine .reaction-count {
+    @apply text-white;
+  }
+
+  .message-actions {
+    @apply relative mt-2 flex justify-end gap-2 border-t border-slate-100 pt-2;
+  }
+
+  .message.mine .message-actions {
+    @apply border-white/15;
+  }
+
+  .message-actions button,
+  .message-edit button {
+    @apply rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-200;
+  }
+
+  .message.mine .message-actions button,
+  .message.mine .message-edit button {
+    @apply bg-white/15 text-white hover:bg-white/25;
+  }
+
+  .message-edit {
+    @apply grid gap-2;
+  }
+
+  .message-edit input {
+    @apply border-slate-300 bg-white text-slate-950;
+  }
+
+  .delete-popover-wrap {
+    @apply relative;
+  }
+
+  .delete-popover {
+    @apply absolute right-0 top-8 z-20 grid min-w-36 gap-1 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg shadow-slate-200;
+  }
+
+  .message.mine .delete-popover {
+    @apply border-blue-900 bg-white text-slate-900;
+  }
+
+  .delete-popover button,
+  .message.mine .delete-popover button {
+    @apply rounded-lg bg-white px-3 py-2 text-left text-xs font-semibold text-slate-700 hover:bg-slate-100;
+  }
+
+  .composer {
+    @apply flex gap-2 border-t border-slate-200 bg-white px-4 py-3;
+  }
+
+  .composer {
+    @apply border-t-0 pt-0;
+  }
+
+  .details-panel {
+    @apply grid min-h-0 content-start gap-4 overflow-auto;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-slate-200 bg-white p-4;
+  }
+
+  .panel h3 {
+    @apply mt-0 mb-3 text-base font-semibold tracking-tight text-slate-950;
+  }
+
+  .details-panel .panel {
+    @apply grid gap-3;
+  }
+
+  .folder-action-row,
+  .folder-pick-row {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .folder-action-row button,
+  .folder-pick-row button {
+    @apply rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100;
+  }
+
+  .folder-action-row button.active,
+  .folder-pick-row button.active {
+    @apply border-blue-700 bg-blue-700 text-white hover:bg-blue-700;
+  }
+
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 grid place-items-center bg-slate-950/35 p-4;
+  }
+
+  .modal-card {
+    @apply grid w-full max-w-lg gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-400;
+  }
+
+  .modal-card-wide {
+    @apply max-w-2xl max-h-[90vh] overflow-auto;
+  }
+
+  .create-mode-tabs,
+  .group-kind-row,
+  .add-members-tabs {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .create-mode-tabs button,
+  .group-kind-row button,
+  .add-members-tabs button {
+    @apply rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100;
+  }
+
+  .create-mode-tabs button.active,
+  .group-kind-row button.active,
+  .add-members-tabs button.active {
+    @apply border-blue-700 bg-blue-700 text-white hover:bg-blue-700;
+  }
+
+  .folder-pick-label {
+    @apply self-center text-sm font-medium text-slate-500;
+  }
+
+  .group-create-form {
+    @apply grid gap-3;
+  }
+
+  .group-create-form label {
+    @apply grid gap-1 text-sm font-medium text-slate-700;
+  }
+
+  .group-create-form input,
+  .group-create-form textarea {
+    @apply rounded-xl border border-slate-200 px-3 py-2 text-sm font-normal;
+  }
+
+  .group-kind-hint {
+    @apply m-0 text-sm text-slate-500;
+  }
+
+  .group-members-header {
+    @apply flex flex-wrap items-center justify-between gap-2;
+  }
+
+  .group-members-header h4 {
+    @apply m-0 text-base font-semibold;
+  }
+
+  .group-members-header .primary-button {
+    @apply w-auto px-4 py-2 text-sm;
+  }
+
+  .selected-members-list,
+  .add-members-list {
+    @apply grid max-h-48 gap-2 overflow-auto;
+  }
+
+  .selected-member-row,
+  .add-member-row {
+    @apply flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2;
+  }
+
+  .selected-member-row select {
+    @apply rounded-lg border border-slate-200 px-2 py-1 text-xs;
+  }
+
+  .role-label {
+    @apply text-xs font-semibold text-slate-500;
+  }
+
+  .add-members-panel {
+    @apply grid gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3;
+  }
+
+  .modal-header {
+    @apply flex items-start justify-between gap-4;
+  }
+
+  .modal-header h3 {
+    @apply m-0 text-xl font-semibold tracking-tight;
+  }
+
+  .modal-header button {
+    @apply rounded-xl bg-slate-100 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-200;
+  }
+
+  .user-result-list {
+    @apply grid max-h-72 gap-2 overflow-auto;
+  }
+
+  .user-result-row {
+    @apply grid gap-2 rounded-xl border border-slate-200 bg-white p-3;
+  }
+
+  .user-result-main {
+    @apply flex w-full items-center gap-3 text-left hover:opacity-90;
+  }
+
+  .user-result-actions {
+    @apply flex flex-wrap gap-2;
+  }
+
+  .user-result-actions button {
+    @apply rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100;
+  }
+
+  .contact-badge,
+  .contact-badge-inline {
+    @apply text-xs font-semibold text-blue-700;
+  }
+
+  .list-empty {
+    @apply px-3 py-6 text-center text-sm text-slate-500;
+  }
+
+  .contacts-hint h2 {
+    @apply m-0 text-xl font-semibold text-slate-800;
+  }
+
+  .contacts-hint p {
+    @apply mt-2 max-w-md text-slate-500;
+  }
+
+  .user-profile-view .profile-actions {
+    @apply mt-4 grid gap-2;
+  }
+
+  .profile-card-with-back,
+  .profile-card-own {
+    @apply relative;
+  }
+
+  .profile-card-main {
+    @apply text-center;
+  }
+
+  .profile-card-with-back .profile-card-main {
+    @apply pt-9;
+  }
+
+  .profile-card-own .profile-card-main {
+    @apply pt-11;
+  }
+
+  .profile-back {
+    @apply absolute left-3 top-3 z-10 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50;
+  }
+
+  .profile-card-own .avatar-upload-btn {
+    @apply absolute top-3 right-3 z-10 m-0 shadow-sm;
+  }
+
+  .profile-phone {
+    @apply text-slate-500;
+  }
+
+  .contact-card-clickable {
+    @apply w-full cursor-pointer text-left transition hover:bg-slate-100;
+  }
+
+  .contact-open-hint {
+    @apply text-blue-700;
+  }
+
+  .user-result-list span,
+  .user-result-list small {
+    @apply block;
+  }
+
+  .user-result-list small {
+    @apply text-sm text-slate-500;
+  }
+
+  .story-banner {
+    @apply flex items-center justify-between gap-4 rounded-2xl p-4 text-white;
+  }
+
+  .story-banner p {
+    @apply m-0 text-xs font-bold uppercase tracking-[0.18em] text-blue-100;
+  }
+
+  .story-banner h3 {
+    @apply my-1 text-xl font-semibold;
+  }
+
+  .story-banner div > span {
+    @apply text-sm text-blue-100;
+  }
+
+  .story-banner-avatar {
+    @apply h-16 w-16 border-2 border-white/70 text-lg;
+  }
+
+  .story-banner-image {
+    @apply h-28 w-28 shrink-0 rounded-xl border-2 border-white/70 object-cover;
+  }
+
+  .upload-preview {
+    @apply max-h-64 w-full rounded-xl object-cover;
+  }
+
+  .avatar-upload-btn,
+  .file-upload-label {
+    @apply inline-flex cursor-pointer rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50;
+  }
+
+  .file-upload-label {
+    @apply my-2;
+  }
+
+  .file-upload-label input {
+    @apply hidden;
+  }
+
+  .profile-avatar.avatar-photo {
+    @apply mx-auto h-28 w-28;
+  }
+
+  .contact-card {
+    @apply flex items-center gap-3 rounded-xl bg-slate-50 p-3;
+  }
+
+  .contact-card div span,
+  .contact-card small {
+    @apply block text-sm text-slate-500;
+  }
+
+  .participant-list,
+  .role-list {
+    @apply grid gap-2;
+  }
+
+  .participant-list span,
+  .role-list div {
+    @apply flex justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2 text-sm;
+  }
+
+  .role-list strong {
+    @apply text-blue-700;
+  }
+
+  .role-list-row {
+    @apply flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2;
+  }
+
+  .role-list-row select {
+    @apply rounded-lg border border-slate-200 px-2 py-1 text-xs font-semibold;
+  }
+
+  .role-user-link {
+    @apply bg-transparent text-left text-sm font-semibold text-slate-800 hover:text-blue-700;
+  }
+
+  .role-user-link small {
+    @apply font-normal text-slate-500;
+  }
+
+  .roles-hint {
+    @apply text-sm text-slate-500;
+  }
+
+  .member-identity strong {
+    @apply block font-semibold text-slate-800;
+  }
+
+  .member-identity small {
+    @apply block text-xs text-slate-500;
+  }
+
+  .profile-grid {
+    @apply grid grid-cols-[minmax(280px,380px)_minmax(320px,520px)] content-start gap-4 p-4;
+  }
+
+  .profile-card {
+    @apply text-center;
+  }
+
+  .profile-avatar {
+    @apply mx-auto h-32 w-32 border border-slate-200 text-3xl;
+  }
+
+  .status-pill {
+    @apply mt-3 inline-flex rounded-full bg-blue-50 px-3 py-1.5 text-sm font-semibold text-blue-700;
+  }
+
+  .profile-card blockquote {
+    @apply mt-4 mb-0 rounded-xl bg-slate-50 p-4 text-sm text-slate-600;
+  }
+
+  .edit-card {
+    @apply grid gap-4;
+  }
+
+  button:disabled,
+  input:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .story-viewer-backdrop {
+    @apply fixed inset-0 z-[60] grid place-items-center bg-slate-950/90 p-4;
+  }
+
+  .story-viewer-content {
+    @apply relative grid max-h-[90vh] w-full max-w-lg gap-4;
+  }
+
+  .story-viewer-image {
+    @apply max-h-[70vh] w-full rounded-2xl object-contain;
+  }
+
+  .story-viewer-placeholder {
+    @apply grid min-h-48 place-items-center rounded-2xl bg-slate-800 text-slate-300;
+  }
+
+  .story-viewer-meta {
+    @apply flex items-center gap-3 text-white;
+  }
+
+  .story-viewer-meta p {
+    @apply my-0.5 text-sm text-slate-200;
+  }
+
+  .story-viewer-meta span {
+    @apply text-xs text-slate-400;
+  }
+
+  .story-viewer-close {
+    @apply absolute right-4 top-4 z-10 rounded-xl bg-white/15 px-4 py-2 text-sm font-semibold text-white hover:bg-white/25;
+  }
+
+  .story-viewer-nav {
+    @apply absolute top-1/2 z-10 -translate-y-1/2 rounded-xl bg-white/15 px-3 py-2 text-sm font-semibold text-white hover:bg-white/25;
+  }
+
+  .story-viewer-nav-prev {
+    @apply left-2;
+  }
+
+  .story-viewer-nav-next {
+    @apply right-2;
+  }
+
+  .story-watch-btn {
+    @apply mt-2 rounded-xl bg-white/20 px-3 py-1.5 text-sm font-semibold text-white hover:bg-white/30;
+  }
+
+  .story-banner-thumb {
+    @apply cursor-pointer border-0 bg-transparent p-0;
+  }
+
+  .details-panel-toggle {
+    @apply flex w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50;
+  }
+
+  .details-panel:not(.details-panel--expanded) .details-panel-body {
+    @apply hidden;
+  }
+
+  .details-panel--expanded .details-panel-body {
+    @apply grid gap-4;
+  }
+
+  .chat-layout--settings-collapsed {
+    @apply grid-cols-[minmax(0,1fr)_auto];
+  }
+
+  .chat-layout--settings-collapsed .details-panel {
+    @apply min-w-0;
+  }
+
+  .details-panel-arrow {
+    @apply inline-block text-base leading-none text-blue-700 transition-transform duration-200;
+  }
+
+  .details-panel-arrow.open {
+    @apply rotate-180;
+  }
+
+  .chat-back-btn {
+    @apply shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100;
+  }
+
+  .theme-toggle {
+    @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+  }
+
+  .top-bar-actions {
+    @apply flex items-center gap-2;
+  }
+
+  .auth-page .theme-toggle {
+    @apply absolute right-6 top-6;
+  }
+}
+
+@media (max-width: 1100px) {
+  .app-shell {
+    @apply grid-cols-[320px_minmax(0,1fr)];
+  }
+
+  .chat-layout {
+    @apply grid-cols-1;
+  }
+
+  .details-panel {
+    @apply grid-cols-2;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell,
+  .profile-grid {
+    @apply grid-cols-1;
+  }
+
+  .app-shell--mobile-chat .sidebar {
+    @apply hidden;
+  }
+
+  .app-shell--mobile-chat .content {
+    @apply flex h-dvh min-h-0 flex-col overflow-hidden;
+  }
+
+  .app-shell--mobile-chat .top-bar {
+    @apply hidden;
+  }
+
+  .app-shell--mobile-chat .content > .chat-layout {
+    @apply min-h-0 flex-1 overflow-hidden;
+  }
+
+  .app-shell--mobile-chat .chat-layout {
+    @apply grid min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_auto] gap-0 p-0;
+  }
+
+  .app-shell--mobile-chat .chat-panel {
+    @apply min-h-0 rounded-none border-0 border-b-0;
+  }
+
+  .app-shell--mobile-chat .chat-header {
+    @apply sticky top-0 z-20 shrink-0 border-b border-slate-200 bg-white px-3 py-2.5;
+    padding-top: max(0.625rem, env(safe-area-inset-top));
+  }
+
+  .app-shell--mobile-chat .message-list {
+    @apply min-h-0;
+  }
+
+  .app-shell--mobile-chat .composer {
+    @apply shrink-0 border-t border-slate-200 bg-white px-3 py-2.5;
+    padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+  }
+
+  .app-shell--mobile-chat .details-panel {
+    @apply shrink-0 rounded-none border-x-0 border-b-0;
+  }
+
+  .sidebar {
+    @apply min-h-0 border-r-0 border-b;
+  }
+
+  .chat-list {
+    @apply max-h-80;
+  }
+
+  .top-bar,
+  .composer {
+    @apply flex-wrap;
+  }
+
+  .chat-layout {
+    @apply grid-cols-1 gap-3 p-3;
+  }
+
+  .chat-panel {
+    @apply scroll-mt-3;
+  }
+
+  .message-list {
+    @apply min-h-48;
+  }
+
+  .details-panel {
+    @apply grid-cols-1 gap-0;
+  }
+
+  .details-panel-toggle {
+    @apply py-4 text-base;
+  }
+
+  .message {
+    @apply max-w-[92%];
+  }
+}
+
+@media (min-width: 761px) {
+  .details-panel-toggle {
+    @apply sticky top-0 z-10;
+  }
+}
+
+/* Dark theme */
+[data-theme="dark"] body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  @apply border-slate-700 bg-slate-900 text-slate-100;
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus {
+  @apply border-blue-500 ring-2 ring-blue-900/50;
+}
+
+[data-theme="dark"] .auth-page,
+[data-theme="dark"] .app-shell {
+  @apply bg-slate-950;
+}
+
+[data-theme="dark"] .auth-card,
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .top-bar,
+[data-theme="dark"] .chat-panel,
+[data-theme="dark"] .chat-header,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .modal-card,
+[data-theme="dark"] .main-menu,
+[data-theme="dark"] .move-popover,
+[data-theme="dark"] .delete-popover,
+[data-theme="dark"] .user-result-row {
+  @apply border-slate-700 bg-slate-900;
+}
+
+[data-theme="dark"] .auth-card h1,
+[data-theme="dark"] .top-bar h2,
+[data-theme="dark"] .profile-card h1,
+[data-theme="dark"] .chat-header h2,
+[data-theme="dark"] .panel h3,
+[data-theme="dark"] .modal-header h3,
+[data-theme="dark"] .contacts-hint h2 {
+  @apply text-slate-100;
+}
+
+[data-theme="dark"] .auth-card label,
+[data-theme="dark"] .edit-card label,
+[data-theme="dark"] .group-create-form label {
+  @apply text-slate-300;
+}
+
+[data-theme="dark"] .auth-method-switch {
+  @apply bg-slate-800;
+}
+
+[data-theme="dark"] .auth-method-switch button {
+  @apply text-slate-400 hover:text-slate-200;
+}
+
+[data-theme="dark"] .auth-method-switch button.active {
+  @apply bg-slate-900 text-blue-400;
+}
+
+[data-theme="dark"] .password-toggle {
+  @apply text-slate-400 hover:bg-slate-800 hover:text-slate-200;
+}
+
+[data-theme="dark"] .form-error {
+  @apply bg-red-950/60 text-red-300;
+}
+
+[data-theme="dark"] .empty-state,
+[data-theme="dark"] .list-empty,
+[data-theme="dark"] .chat-preview p,
+[data-theme="dark"] .chat-header p,
+[data-theme="dark"] .profile-card p,
+[data-theme="dark"] .details-panel p,
+[data-theme="dark"] .folder-pick-label,
+[data-theme="dark"] .group-kind-hint,
+[data-theme="dark"] .roles-hint,
+[data-theme="dark"] .contacts-hint p,
+[data-theme="dark"] .user-result-list small {
+  @apply text-slate-400;
+}
+
+[data-theme="dark"] .sidebar-header,
+[data-theme="dark"] .create-chat-footer,
+[data-theme="dark"] .stories-row {
+  @apply border-slate-700;
+}
+
+[data-theme="dark"] .icon-button,
+[data-theme="dark"] .section-tabs button,
+[data-theme="dark"] .folder-row button,
+[data-theme="dark"] .details-panel button,
+[data-theme="dark"] .chat-preview-actions button,
+[data-theme="dark"] .profile-chip,
+[data-theme="dark"] .chat-header-actions button,
+[data-theme="dark"] .composer-photo-btn,
+[data-theme="dark"] .folder-action-row button,
+[data-theme="dark"] .folder-pick-row button,
+[data-theme="dark"] .create-mode-tabs button,
+[data-theme="dark"] .group-kind-row button,
+[data-theme="dark"] .add-members-tabs button,
+[data-theme="dark"] .modal-header button,
+[data-theme="dark"] .user-result-actions button,
+[data-theme="dark"] .profile-back,
+[data-theme="dark"] .avatar-upload-btn,
+[data-theme="dark"] .file-upload-label,
+[data-theme="dark"] .details-panel-toggle,
+[data-theme="dark"] .chat-back-btn,
+[data-theme="dark"] .theme-toggle {
+  @apply border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700;
+}
+
+[data-theme="dark"] .search-input {
+  @apply bg-slate-800 text-slate-100;
+}
+
+[data-theme="dark"] .main-menu button {
+  @apply text-slate-200 hover:bg-slate-800;
+}
+
+[data-theme="dark"] .main-menu button:last-child {
+  @apply text-red-400 hover:bg-red-950/50;
+}
+
+[data-theme="dark"] .story-item {
+  @apply text-slate-400;
+}
+
+[data-theme="dark"] .story-item.active,
+[data-theme="dark"] .story-add span:last-child {
+  @apply text-blue-400;
+}
+
+[data-theme="dark"] .story-ring-add {
+  @apply border-blue-500 bg-blue-950/50 text-blue-400;
+}
+
+[data-theme="dark"] .chat-preview:hover {
+  @apply bg-slate-800;
+}
+
+[data-theme="dark"] .chat-preview.active {
+  @apply bg-blue-950/60;
+}
+
+[data-theme="dark"] .pin-badge {
+  @apply bg-blue-950 text-blue-300;
+}
+
+[data-theme="dark"] .move-popover button,
+[data-theme="dark"] .delete-popover button {
+  @apply bg-slate-900 text-slate-200 hover:bg-slate-800;
+}
+
+[data-theme="dark"] .move-popover button.active {
+  @apply bg-blue-950 text-blue-300;
+}
+
+[data-theme="dark"] .search-users-block {
+  @apply border-slate-800;
+}
+
+[data-theme="dark"] .search-section-label {
+  @apply text-slate-500;
+}
+
+[data-theme="dark"] .message-list {
+  @apply bg-slate-950;
+}
+
+[data-theme="dark"] .message:not(.mine) {
+  @apply border-slate-700 bg-slate-900 text-slate-100;
+}
+
+[data-theme="dark"] .message:not(.mine) strong {
+  @apply text-blue-400;
+}
+
+[data-theme="dark"] .message.system {
+  @apply border-slate-700 bg-slate-900 text-slate-400;
+}
+
+[data-theme="dark"] .message-image {
+  @apply border-slate-700;
+}
+
+[data-theme="dark"] .read-status {
+  @apply bg-slate-800 text-slate-300;
+}
+
+[data-theme="dark"] .reaction-btn {
+  @apply border-slate-600 bg-slate-800 hover:bg-slate-700;
+}
+
+[data-theme="dark"] .reaction-btn.active {
+  @apply border-blue-500 bg-blue-950;
+}
+
+[data-theme="dark"] .reaction-count {
+  @apply text-slate-300;
+}
+
+[data-theme="dark"] .message-actions {
+  @apply border-slate-700;
+}
+
+[data-theme="dark"] .message-actions button,
+[data-theme="dark"] .message-edit button {
+  @apply bg-slate-800 text-slate-200 hover:bg-slate-700;
+}
+
+[data-theme="dark"] .message-edit input {
+  @apply border-slate-600 bg-slate-900 text-slate-100;
+}
+
+[data-theme="dark"] .composer {
+  @apply border-slate-700 bg-slate-900;
+}
+
+[data-theme="dark"] .selected-member-row,
+[data-theme="dark"] .add-member-row,
+[data-theme="dark"] .add-members-panel,
+[data-theme="dark"] .contact-card,
+[data-theme="dark"] .participant-list span,
+[data-theme="dark"] .role-list div,
+[data-theme="dark"] .role-list-row {
+  @apply border-slate-700 bg-slate-800;
+}
+
+[data-theme="dark"] .selected-member-row select,
+[data-theme="dark"] .role-list-row select {
+  @apply border-slate-600 bg-slate-900 text-slate-200;
+}
+
+[data-theme="dark"] .role-label,
+[data-theme="dark"] .member-identity small,
+[data-theme="dark"] .role-user-link small {
+  @apply text-slate-400;
+}
+
+[data-theme="dark"] .role-user-link,
+[data-theme="dark"] .member-identity strong {
+  @apply text-slate-200;
+}
+
+[data-theme="dark"] .role-list strong {
+  @apply text-blue-400;
+}
+
+[data-theme="dark"] .status-pill {
+  @apply bg-blue-950 text-blue-300;
+}
+
+[data-theme="dark"] .profile-card blockquote {
+  @apply bg-slate-800 text-slate-300;
+}
+
+[data-theme="dark"] .contact-card-clickable:hover {
+  @apply bg-slate-800;
+}
+
+[data-theme="dark"] .modal-backdrop {
+  @apply bg-black/70;
+}
+
+[data-theme="dark"] .chat-header-actions button:last-child {
+  @apply border-red-900 text-red-400 hover:bg-red-950/50;
+}
+
+[data-theme="dark"] .details-panel-arrow {
+  @apply text-blue-400;
+}
+
+[data-theme="dark"] .eyebrow {
+  @apply text-blue-400;
+}
+
+[data-theme="dark"] .text-button {
+  @apply text-blue-400 hover:text-blue-300;
+}
+
+[data-theme="dark"] .contact-badge,
+[data-theme="dark"] .contact-badge-inline,
+[data-theme="dark"] .folder-tag,
+[data-theme="dark"] .contact-open-hint {
+  @apply text-blue-400;
+}
